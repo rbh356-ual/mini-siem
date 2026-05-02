@@ -1,0 +1,1 @@
+{"class":"org.apache.spark.ml.feature.StringIndexerModel","timestamp":1777557424105,"sparkVersion":"3.5.0","uid":"StringIndexer_7c2168f898de","paramMap":{"inputCol":"browser_type","outputCol":"browser_type_idx","handleInvalid":"keep"},"defaultParamMap":{"outputCol":"StringIndexer_7c2168f898de__output","handleInvalid":"error","stringOrderType":"frequencyDesc"}}

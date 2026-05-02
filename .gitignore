@@ -1,0 +1,45 @@
+# Carpetas generadas por Spark
+data/proyecto/output/
+data/proyecto/output/*
+
+# Checkpoints
+checkpoint*/
+*/checkpoint*/
+
+# Archivos temporales
+*.log
+*.tmp
+*.crc
+*.json
+
+# Python cache
+__pycache__/
+*.pyc
+
+# Entornos virtuales
+venv/
+.env/
+
+# Jupyter
+.ipynb_checkpoints/
+
+# Parquet generados
+*.parquet
+
+Tareas/
+output/
+spark-env/
+
+# Carpetas generadas por Spark
+data/proyecto/output/
+data/proyecto/checkpoint/
+data/proyecto/checkpoint_v2/
+data/proyecto/checkpoints/
+
+# Archivos temporales
+data/proyecto/__pycache__/
+data/proyecto/.ipynb_checkpoints/
+
+# Archivos que no forman parte del proyecto
+data/proyecto/backend.py
+data/proyecto/stream_input/

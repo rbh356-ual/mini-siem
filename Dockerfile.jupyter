@@ -1,0 +1,16 @@
+FROM jupyter/pyspark-notebook:latest
+
+USER root
+
+# Crear carpeta de jars si no existe
+RUN mkdir -p /opt/conda/lib/python3.11/site-packages/pyspark/jars/
+
+# Descargar conector Kafka para Spark 3.5.0
+RUN wget https://repo1.maven.org/maven2/org/apache/spark/spark-sql-kafka-0-10_2.12/3.5.0/spark-sql-kafka-0-10_2.12-3.5.0.jar \
+    -P /opt/conda/lib/python3.11/site-packages/pyspark/jars/
+
+# Descargar librería kafka-clients necesaria
+RUN wget https://repo1.maven.org/maven2/org/apache/kafka/kafka-clients/3.5.0/kafka-clients-3.5.0.jar \
+    -P /opt/conda/lib/python3.11/site-packages/pyspark/jars/
+
+USER jovyan

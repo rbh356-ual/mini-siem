@@ -1,0 +1,6 @@
+streamlit
+streamlit-autorefresh
+pandas
+altair
+pydeck
+kafka-python

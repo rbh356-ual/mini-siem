@@ -1,0 +1,26 @@
+FROM apache/spark:3.5.0
+
+USER root
+
+# 1. Dependencias del sistema
+RUN apt-get update && \
+    apt-get install -y python3 python3-pip wget curl && \
+    apt-get clean
+
+# 2. Librerías Python necesarias
+RUN pip3 install --no-cache-dir numpy pandas scikit-learn kafka-python
+
+# 3. Cache Ivy con permisos (para --packages)
+RUN mkdir -p /home/spark/.ivy2/cache && \
+    chown -R spark:spark /home/spark/.ivy2 && \
+    chmod -R 777 /home/spark/.ivy2
+
+# 4. Modelos entrenados
+RUN mkdir -p /opt/spark/modelos
+COPY proyecto/modelos/ /opt/spark/modelos/
+
+# 5. Datos base (se sobreescriben con el volumen en docker-compose)
+RUN mkdir -p /opt/spark/data
+COPY data/ /opt/spark/data/
+
+USER spark
