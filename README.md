@@ -84,15 +84,32 @@ Esto inicia:
 
 En **Git Bash** (NO PowerShell):
 
-bash run_siem.sh
+- Ejecutar el GENERADOR (generator.py)
 
+docker exec -it -u 0 jupyter bash
 
-Este script:
+pip install kafka-python
 
-1. Instala Streamlit (si no está instalado)
-2. Inicia el **generator**
-3. Inicia el **Spark Streaming Job**
-4. Inicia el **dashboard de Streamlit**
+cd /opt/spark/data/proyecto
+python generator.py
+ 
+- Ejecutar SPARK STREAMING (streaming_job.py)
+
+docker exec -it -u 0 spark-master bash
+
+/opt/spark/bin/spark-submit \
+  --master spark://spark-master:7077 \
+  --packages org.apache.spark:spark-sql-kafka-0-10_2.12:3.5.0 \
+  /opt/spark/data/proyecto/streaming_job.py
+ 
+- Ejecutar el Dashboard (Streamlit)
+
+docker exec -it -u 0 jupyter bash
+
+pip install streamlit streamlit-autorefresh pandas altair pydeck
+
+cd /opt/spark/data/proyecto
+streamlit run streamlit_app.py --server.port=8501 --server.address=0.0.0.0
 
 ## 4️⃣ Abrir el dashboard
 
